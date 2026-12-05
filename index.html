@@ -69,7 +69,20 @@ footer{text-align:center;color:var(--mut);padding:50px 20px;font-size:13px}
 nav a.l{border-bottom:2px solid transparent;padding-bottom:2px}
 nav a.l.act{color:var(--a);border-bottom-color:var(--a)}
 section[id]{scroll-margin-top:40px}
-#panel{min-height:260px}
+#panel{align-self:center}
+.ic{width:34%;max-width:40px;aspect-ratio:1;fill:none;stroke:var(--f);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px;flex:none}
+.node{border:1.5px solid color-mix(in srgb,var(--f) 45%,transparent);background:radial-gradient(circle at 50% 25%,color-mix(in srgb,var(--f) 16%,var(--card)),var(--card) 70%);transition:box-shadow .35s,border-color .35s,background .35s,scale .35s}
+.node.on{border-color:var(--f);box-shadow:0 0 26px color-mix(in srgb,var(--f) 70%,transparent);background:color-mix(in srgb,var(--f) 24%,var(--card));scale:1.12}
+#panel{border-top:3px solid var(--f);transition:border-color .35s}
+.meta.fam{display:flex;align-items:center;gap:10px;color:var(--f);font-size:14px}.fam .ic{width:34px;margin:0}
+@media(max-width:860px){.node .ic{width:30px}.node.on{scale:1}}
+.grid,.missions{align-items:start}
+.ic.ti{width:20px;height:20px;margin:0 9px 0 0;vertical-align:-4px;display:inline-block;stroke:var(--a)}
+.ic.big{width:34px;height:34px;display:block;margin:2px 0 10px;stroke:var(--a)}
+.grid>:nth-child(3n+2) .ic,.missions li:nth-child(3n+2) .ic{stroke:var(--b)}
+.grid>:nth-child(3n) .ic,.missions li:nth-child(3n) .ic{stroke:var(--c)}
+.btn .ic.ti{stroke:currentColor}
+@media(max-width:860px){#panel{min-height:230px}}
 </style>
 </head>
 <body>
@@ -123,26 +136,68 @@ function render(){
  <section class="hero" id="top"><div>
   <div class="tag">${t(T.hello)}</div><h1>Dimitri <span class="grad">NGAPGUE</span></h1>
   <div class="typed" id="typed"></div><p class="lead">${t(T.lead)}</p>
-  <a class="btn p" href="#contact">${t(T.b1)}</a><a class="btn" href="#projects">${t(T.b2)}</a><a class="btn" href="CV_Dimitri_NGAPGUE.pdf" download>${t(T.b3)}</a>
+  <a class="btn p" href="#contact">${t(T.b1)}</a><a class="btn" href="#projects">${t(T.b2)}</a><a class="btn" href="CV_Dimitri_NGAPGUE.pdf" download>${icon('download')}${t(T.b3)}</a>
  </div><div class="photo"><div>DN<img src="photo.jpg" alt="Dimitri NGAPGUE" onerror="this.remove()"></div></div></section>
  <section>${h2('about')}<div class="card reveal">${T.about.map(p=>`<p style="margin-bottom:10px">${t(p)}</p>`).join('')}</div></section>
- <section id="around">${h2('around')}<p class="lead">${t(T.aroundHint)}</p><div class="orbit-wrap reveal"><div class="orbit"><div class="core">360°</div>${T.around.map((d,i)=>`<button class="node" data-i="${i}" style="--an:${i*360/T.around.length}deg"><b>${d[0]}</b><span>${t(d[1])}</span></button>`).join('')}</div><div class="card" id="panel"></div></div></section>
- <section id="journey">${h2('journey')}<div class="time">${T.jobs.map(j=>`<div class="step reveal"><div class="meta">${t(j[0])}</div><h3>${t(j[1])}</h3><p>${j[2]}</p><ul class="missions">${j[3].map(x=>`<li><strong>${t(x[0])}</strong>${t(x[1]).replace(/^./,c=>c.toUpperCase())}</li>`).join('')}</ul></div>`).join('')}</div></section>
- <section>${h2('edu')}<div class="grid">${T.edu.map(e=>card(e[0],t(e[1]),`<p>${e[2]}</p>`)).join('')}</div></section>
- <section>${h2('school')}<div class="grid">${T.school.map(g=>`<div class="card reveal"><h3>${t(g[0])}</h3><div class="chips">${g[1].map(x=>`<span class="chip">${t(x)}</span>`).join('')}</div></div>`).join('')}</div></section>
- <section id="projects">${h2('projects')}<div class="grid">${T.projects.map(p=>card(t(p[0]),t(p[1]),`<p>${t(p[2])}</p><ul style="margin:10px 0">${p[3].map(x=>`<li>${t(x)}</li>`).join('')}</ul><div class="chips">${p[4].map(c=>`<span class="chip">${c}</span>`).join('')}</div>`)).join('')}</div></section>
- <section id="skills">${h2('skills')}<div class="grid">${T.skills.map(s=>`<div class="card reveal"><h3>${t(s[0])}</h3><div class="chips">${s[1].map(c=>`<span class="chip">${Array.isArray(c)?t(c):c}</span>`).join('')}</div></div>`).join('')}</div></section>
- <section id="certs">${h2('certs')}<div class="grid">${T.certs.map(c=>card(c[0],c[1],`<p>${t(c[2])}</p>`)).join('')}</div></section>
+ <section id="around">${h2('around')}<p class="lead">${t(T.aroundHint)}</p><div class="orbit-wrap reveal"><div class="orbit"><div class="core">360°</div>${T.around.map((d,i)=>`<button class="node" data-i="${i}" style="--an:${i*360/T.around.length}deg;--f:${FAM[d[3][0]]}">${svg(i)}<span>${t(d[1])}</span></button>`).join('')}</div><div class="card" id="panel"></div></div></section>
+ <section id="journey">${h2('journey')}<div class="time">${T.jobs.map(j=>`<div class="step reveal"><div class="meta">${t(j[0])}</div><h3>${t(j[1])}</h3><p>${j[2]}</p><ul class="missions">${j[3].map(x=>`<li><strong>${icon(pick(x[0][0]))}${t(x[0])}</strong>${t(x[1]).replace(/^./,c=>c.toUpperCase())}</li>`).join('')}</ul></div>`).join('')}</div></section>
+ <section>${h2('edu')}<div class="grid">${T.edu.map((e,i)=>card(e[0],icon(EDU[i],'big')+t(e[1]),`<p>${e[2]}</p>`)).join('')}</div></section>
+ <section>${h2('school')}<div class="grid">${T.school.map(g=>`<div class="card reveal"><h3>${icon(pick(g[0][0]))}${t(g[0])}</h3><div class="chips">${g[1].map(x=>`<span class="chip">${t(x)}</span>`).join('')}</div></div>`).join('')}</div></section>
+ <section id="projects">${h2('projects')}<div class="grid">${T.projects.map(p=>card(t(p[0]),icon(pick(p[1][0]),'big')+t(p[1]),`<p>${t(p[2])}</p><ul style="margin:10px 0">${p[3].map(x=>`<li>${t(x)}</li>`).join('')}</ul><div class="chips">${p[4].map(c=>`<span class="chip">${c}</span>`).join('')}</div>`)).join('')}</div></section>
+ <section id="skills">${h2('skills')}<div class="grid">${T.skills.map(s=>`<div class="card reveal"><h3>${icon(pick(s[0][0]))}${t(s[0])}</h3><div class="chips">${s[1].map(c=>`<span class="chip">${Array.isArray(c)?t(c):c}</span>`).join('')}</div></div>`).join('')}</div></section>
+ <section id="certs">${h2('certs')}<div class="grid">${T.certs.map((c,i)=>card(c[0],icon(CERT[i],'big')+c[1],`<p>${t(c[2])}</p>`)).join('')}</div></section>
  <section id="ctf">${h2('ctf')}<div class="card reveal"><p>${t(T.ctf)}</p><div class="chips">${T.paths.map(p=>`<span class="chip">${p}</span>`).join('')}</div><p style="margin-top:14px">${t(T.hobby)}</p></div></section>
- <section id="contact">${h2('contact')}<p class="lead">${t(T.contact)}</p><a class="btn p" href="mailto:${MAIL}">${MAIL}</a><a class="btn" href="${LI}" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="${GH}" target="_blank" rel="noopener">GitHub</a><a class="btn" href="CV_Dimitri_NGAPGUE.pdf" download>${t(T.b3)}</a></section>`;
+ <section id="contact">${h2('contact')}<p class="lead">${t(T.contact)}</p><a class="btn p" href="mailto:${MAIL}">${icon('mail')}${MAIL}</a><a class="btn" href="${LI}" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="${GH}" target="_blank" rel="noopener">GitHub</a><a class="btn" href="CV_Dimitri_NGAPGUE.pdf" download>${icon('download')}${t(T.b3)}</a></section>`;
  $('#lang').onclick=()=>{L=1-L;try{localStorage.setItem('lang',L?'en':'fr')}catch(e){}render()};
  orbit();observe();spy();
 }
+const ICONS=[
+'<path d="M3 21h18M4 18h16M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 3l9 5H3z"/>',
+'<path d="M12 4 2.8 20h18.4zM12 10v4.5M12 17.3v.2"/>',
+'<path d="M9 4H6a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-3M9 3h6v3H9zM8.5 13.5l2.5 2.5 4.5-5"/>',
+'<path d="M3 4h18v13H3zM8 21h8M12 17v4M6 11h3l2-4 3 7 1.5-3H18"/>',
+'<path d="M7 17v-5a5 5 0 0 1 10 0v5M4.5 20.5h15V17h-15zM12 2v2.5M4 5l1.8 1.8M20 5l-1.8 1.8"/>',
+'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/><circle cx="12" cy="12" r="6.5"/>',
+'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M8 10.5l1.8 1.8 3.2-3.5"/>',
+'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5.2a3 3 0 0 1 0 5.8M17.5 14.4c2.1.8 3.5 2.9 3.5 5.6"/>',
+'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6.4-6.4"/>'];
+const svg=i=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[i]}</svg>`;
+const LIB={
+bank:0,warn:1,check:2,monitor:3,siren:4,gear:5,search:6,flag:7,people:8,target:9,
+chat:'<path d="M4 5h12v9H9l-4 3.5V14H4zM16 9h4v9h-1v3l-4-3h-4v-2"/>',
+nodes:'<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.5 6h7M7.2 8.2l3.6 7.6M16.8 8.2l-3.6 7.6"/>',
+server:'<path d="M4 4h16v7H4zM4 13h16v7H4zM7.5 7.5h.1M7.5 16.5h.1M11 7.5h6M11 16.5h6"/>',
+shield:'<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8 7.5 9.5 4.3-1.5 7.5-4.9 7.5-9.5V6zM8.5 12l2.5 2.5 4.5-5"/>',
+lock:'<path d="M5 11h14v10H5zM8 11V7.5a4 4 0 0 1 8 0V11M12 15v2.5"/>',
+key:'<circle cx="8" cy="15" r="4.5"/><path d="m11.3 11.7 8.2-8.2M16 7l3 3M13.5 9.5l2 2"/>',
+mail:'<path d="M3 5.5h18v13H3zM3.5 6l8.5 7 8.5-7"/>',
+doc:'<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',
+cap:'<path d="M2.5 9 12 4.5 21.5 9 12 13.5zM6.5 11v5c3 2.7 8 2.7 11 0v-5M21.5 9v6"/>',
+medal:'<circle cx="12" cy="9" r="6"/><path d="m8.500 14-1.500 7 5-2.500 5 2.500-1.500-7M9.500 9l2 2 3-3.500"/>',
+code:'<path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.500 5l-3 14"/>',
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/>',
+chip:'<path d="M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>',
+scale:'<path d="M12 4v16M7 20h10M5 6.500h14M5 6.500l-3 7h6zM19 6.500l-3 7h6z"/>',
+chart:'<path d="M4 4v16h16M8 16v-4M12 16V8M16 16v-6"/>',
+cloud:'<path d="M7 18.500h10a4 4 0 0 0 .500-8 6 6 0 0 0-11.500 1.500 3.300 3.300 0 0 0 1 6.500z"/>',
+download:'<path d="M12 3v12M7 10.500l5 5 5-5M4 20h16"/>'};
+const NAMES={
+bank:["Gouvernance"],warn:["Risques","Menaces","Réponse aux incidents"],check:["Conformité","ISO 27001","Traitement"],monitor:["SOC","Supervision","Détection et investigation","Détection d'intrusion"],
+siren:["Incidents et crise","Exercices de crise cyber","Incidents et tests"],gear:["MCO / MCS","Opérations de sécurité","Outils et scripts"],search:["Audit","Audits internes","Évaluation de solutions tierces"],
+flag:["Projets","Pilotage"],people:["Sensibilisation","Programme de sensibilisation","Sensibilisation et veille","Savoir-être"],chat:["Comités"],nodes:["Coordination","Réseaux","Systèmes et réseaux"],
+shield:["Audit de sécurité","Pilotage d'un audit de sécurité","Sécurité offensive"],server:["Durcissement de serveurs"],key:["Audits techniques et identités","Systèmes et identités"],
+mail:["Étude comparative d'une solution de sécurité de messagerie"],target:["Vulnérabilités","Veille des vulnérabilités"],code:["Audit réseau automatisé"],
+lock:["Cryptographie et quasigroupes","Cryptographie, matériel et physique"],scale:["Gouvernance et droit"]};
+const pick=n=>Object.keys(NAMES).find(k=>NAMES[k].includes(n));
+const icon=(k,c='ti')=>{if(!k)return '';const v=LIB[k];return `<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${typeof v==='number'?ICONS[v]:v}</svg>`};
+const EDU=['cap','chip','chart','cap'], CERT=['medal','globe','warn','shield','cloud'];
+const FAM={GRC:'var(--a)','Opérationnel':'var(--b)','Audit':'var(--c)','Audit technique':'var(--c)',Transverse:'#f28fc4'};
 // Roue 360° : défile toutes les 2 s, s'arrête au survol
 const STEP=2000;let sel=0,spin,hover=false,holdUntil=0;
 function orbit(){
  const nodes=[...document.querySelectorAll('.node')],panel=$('#panel');
- const show=i=>{sel=i;const d=T.around[i];panel.innerHTML=`<div class="meta">${d[0]} ${t(d[3])}</div><h3>${t(d[1])}</h3><ul>${d[2].map(x=>`<li>${t(x)}</li>`).join('')}</ul>`;nodes.forEach((n,k)=>{n.classList.toggle('on',k===i);n.setAttribute('aria-pressed',k===i)})};
+ const show=i=>{sel=i;const d=T.around[i];panel.style.setProperty('--f',FAM[d[3][0]]);panel.innerHTML=`<div class="meta fam">${svg(i)}<span>${t(d[3])}</span></div><h3>${t(d[1])}</h3><ul>${d[2].map(x=>`<li>${t(x)}</li>`).join('')}</ul>`;nodes.forEach((n,k)=>{n.classList.toggle('on',k===i);n.setAttribute('aria-pressed',k===i)})};
  hover=false;
  nodes.forEach((n,i)=>{
   n.onpointerenter=e=>{if(e.pointerType==='mouse'){hover=true;show(i)}};
